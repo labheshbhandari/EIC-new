@@ -1,0 +1,40 @@
+# =============================================================
+# Exim Integrated Club Refined — root .htaccess
+# Routes everything to public/index.php and protects sensitive paths
+# =============================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /exim_integrated_club_refined/
+
+    # Block access to sensitive directories and files
+    RewriteRule ^(\.env|\.env\..*|composer\.(json|lock)|\.git|\.gitignore|\.htaccess|README\.md)$ - [F,L]
+    RewriteRule ^(app|config|storage|vendor)(/|$) - [F,L]
+
+    # Send everything else to public/
+    RewriteCond %{REQUEST_URI} !^/exim_integrated_club_refined/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Security headers (also set in public/.htaccess for the public scope)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block access to dotfiles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Disable PHP execution in storage/uploads dirs (defense in depth)
+<FilesMatch "\.(php|phtml|phar|pl|py|jsp|asp|sh|cgi)$">
+    <If "%{REQUEST_URI} =~ m#^/exim_integrated_club_refined/(storage|public/uploads)/#">
+        Require all denied
+    </If>
+</FilesMatch>

@@ -1,0 +1,73 @@
+# ============================================================
+# Exim Integrated Club Refined — .gitignore
+# ============================================================
+# Anything containing secrets, user-generated content, runtime
+# state, build artefacts, or local OS / IDE droppings is excluded.
+# ------------------------------------------------------------
+
+# ---- Secrets / environment ----------------------------------
+# Ignore every .env variant; keep only the template
+.env
+.env.*
+!.env.example
+
+# Generic key / certificate material
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# ---- Runtime storage (sessions, logs, cache, uploads) -------
+/storage/logs/*
+/storage/cache/*
+/storage/sessions/*
+/storage/uploads/*
+!/storage/logs/.gitkeep
+!/storage/cache/.gitkeep
+!/storage/sessions/.gitkeep
+!/storage/uploads/.gitkeep
+
+# ---- Public uploaded files (admin & user content) -----------
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Mirrored copy of the old site's uploaded images.
+# This is content, not code — never commit it.
+/public/legacy/
+
+# ---- Composer / Node ----------------------------------------
+/vendor/
+/node_modules/
+composer.phar
+
+# ---- Database dumps / backups -------------------------------
+*.sql
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+*.tar.gz
+*.zip
+
+# ---- Logs / temp --------------------------------------------
+*.log
+*.tmp
+*.cache
+
+# ---- IDE / Editor -------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.history/
+.claude/
+
+# ---- OS junk ------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
